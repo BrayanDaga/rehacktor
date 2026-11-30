@@ -1,0 +1,28 @@
+
+export default function Header({ game }) {
+  return (
+    <>
+      <header className="pt-10 text-nav-gray">
+        <h1 className="pt-10 text-5xl font-electro mb-2 font-bold">
+          {game.name}
+        </h1>
+        <h2 className="grid grid-cols-2 gap-4 mt-10">
+          <article className="px-10">
+            <p>{game.description_raw}</p>
+          </article>
+          <article className="text-center">
+            <p className="text-xl mb-5">
+              <span className="font-bold">Rating:</span>
+              {game.rating}
+            </p>
+            <ul className="flex justify-center">
+              {game.genres.map((genre) =>
+                <li className="mx-3" key={genre.id}>{genre.name}</li>
+              )}
+            </ul>
+          </article>
+        </h2>
+      </header>
+    </>
+  )
+}

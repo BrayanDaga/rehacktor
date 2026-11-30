@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import routes from "./routes";
 import Homepage from "../views/Homepage";
-import { getAllGamesLoader, getAllGenres, getFilteredByGenreGames, getSearchedGames } from "./loaders";
+import { getAllGamesLoader, getAllGenres, getFilteredByGenreGames, getGameDetails, getSearchedGames } from "./loaders";
 import Layout from "../components/layouts/Layout";
 import SearchPage from "../views/SearchPage";
 import GenrePage from "../views/GenrePage";
@@ -10,6 +10,7 @@ import Registerage from "../views/RegisterPage";
 import LoginPage from "../views/LoginPage";
 import ProfilePage from "../views/auth/ProfilePage";
 import ProfileSettingsPage from "../views/auth/ProfileSettingsPage";
+import DetailPage from "../views/DetailPage";
 
 const router = createBrowserRouter([
   {
@@ -31,6 +32,11 @@ const router = createBrowserRouter([
         path: routes.genre,
         Component: GenrePage,
         loader: getFilteredByGenreGames
+      },
+      {
+        path: routes.detail,
+        Component: DetailPage,
+        loader: getGameDetails
       }
     ]
   },
@@ -53,7 +59,7 @@ const router = createBrowserRouter([
       {
         path: routes.profile_settings,
         Component: ProfileSettingsPage
-      }
+      },
     ]
   }
 ])
