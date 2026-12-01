@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { data } from "react-router";
 import supabase from "../../database/supabase";
@@ -16,6 +16,17 @@ export default function BodySection({ game, profile_id }) {
     const { error } = await supabase.from('favourites').delete().eq('profile_id', profile_id).eq('game_id', game.id);
     setIsFavourite(false);
   }
+
+  const get_favourite = async () => {
+    let { data: favourites, error } = await supabase.from('favourites').select('*').eq('profile_id', profile_id).eq('game_id', game.id);
+    if (favourites.length > 0) setIsFavourite(true);
+  }
+
+  useEffect(
+    () => {
+      get_favourite()
+    }, []
+  )
 
   return (
     <section className="grid grid-cols-6 mt-10">
