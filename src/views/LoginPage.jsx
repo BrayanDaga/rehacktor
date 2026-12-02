@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { UserContext } from "../context/UserContext";
@@ -15,7 +15,10 @@ export default function LoginPage() {
 
   const { login } = useContext(UserContext);
 
+  const [loading, setLoading] = useState(false);
+
   const onSubmit = async (user_data) => {
+    setLoading(true);
     await login({
       email: user_data.email,
       password: user_data.password
@@ -45,7 +48,10 @@ export default function LoginPage() {
           </p>
         )}
 
-        <button className="btn btn-neutral p-5">Sign in</button>
+        <button className="btn btn-neutral p-5"  disabled={loading}>
+          {loading && <span className="loading loading-spinner"></span> }
+          Sign in
+        </button>
       </form>
 
 
