@@ -3,10 +3,13 @@ export default function Header({ game }) {
   return (
     <>
       <header className="pt-10 text-nav-gray">
-        <h1 className="pt-10 text-5xl font-electro mb-2 font-bold">
+        <h1 className="pt-10 text-5xl font-electro mb-2 font-bold text-center">
           {game.name}
         </h1>
-        <h2 className="grid grid-cols-2 gap-4 mt-10">
+        <h2 className="text-center text-2xl font-electro">
+          Released on : <span className="font-bold">{game.released}</span>
+        </h2>
+        <section className="grid grid-cols-2 gap-4 mt-10">
           <article className="px-10">
             <p>{game.description_raw}</p>
           </article>
@@ -21,7 +24,7 @@ export default function Header({ game }) {
               )}
             </ul>
           </article>
-        </h2>
+        </section>
       </header>
     </>
   )
